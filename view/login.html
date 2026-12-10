@@ -18,7 +18,7 @@
                 <p>Log in with your email or phone number</p>
             </div>
 
-            <form id="login-form">
+            <form id="login-form" onsubmit="handleLogin(event)">
                 <div class="form-group">
                     <label for="login-identifier">Email or Phone Number</label>
                     <input type="text" id="login-identifier" name="identifier"
@@ -34,8 +34,7 @@
                 <button type="submit" class="btn-primary">Log In</button>
             </form>
 
-            <div id="message-box" class="message-box"></div>
-
+            <p id="message-box"></p>
             <p class="switch-auth">
                 Don't have an account? <a href="/">Sign Up</a>
             </p>

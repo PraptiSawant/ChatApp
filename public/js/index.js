@@ -5,7 +5,7 @@ async function handleSignUp(event) {
     name: event.target.name.value,
     email: event.target.email.value,
     password: event.target.password.value,
-    phone: event.target.password.value,
+    phone: event.target.phone.value,
   };
 
   try {
@@ -25,10 +25,10 @@ async function handleSignUp(event) {
 async function handleLogin(event) {
   event.preventDefault();
 
-  const messageEl = document.getElementById('message');
+  const messageEl = document.getElementById('message-box');
   messageEl.textContent = '';
 
-  const loginId = event.target.login-identifier.value.trim();
+  const loginId = event.target.identifier.value.trim();
   
   const isEmail = loginId.includes("@");
 

@@ -1,11 +1,14 @@
 const express = require('express');
 const db = require('./utils/db-connection');
 const path = require('path');
+const userRouter = require('./routes/user');
 
 const app = express();
 
 app.use(express.json());
 app.use(express.static('public'));
+
+app.use('/user', userRouter);
 
 app.get('/login', (req,res) => {
     res.sendFile(path.join(__dirname, "view", 'login.html'));
