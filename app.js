@@ -1,7 +1,19 @@
 const express = require('express');
 const db = require('./utils/db-connection');
+const path = require('path');
 
 const app = express();
+
+app.use(express.json());
+app.use(express.static('public'));
+
+app.get('/login', (req,res) => {
+    res.sendFile(path.join(__dirname, "view", 'login.html'));
+});
+
+app.get('/', (req,res) => {
+    res.sendFile(path.join(__dirname, "view", 'signup.html'));
+});
 
 
 db.sync().then(() => {
