@@ -52,7 +52,7 @@ async function handleLogin(event) {
       localStorage.removeItem('rowsPerPage');
 
       setTimeout(() => {
-        window.location.href = '../expense'; 
+        window.location.href = '../chat'; 
       }, 1000);
     }
   } catch (err) {

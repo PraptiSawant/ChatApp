@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelayChat - Messages</title>
+  <link rel="stylesheet" href="/css/chat.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar: Conversations -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="user-profile">
+          <div class="avatar current-user">Y</div>
+          <span class="brand-title">RelayChat</span>
+        </div>
+        <button id="logout-btn" class="btn-icon" title="Log Out">Logout</button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="contact-search" placeholder="Search conversations..." />
+      </div>
+
+      <ul class="chat-list" id="chat-list">
+        <li class="chat-item active" data-name="Aarav Sharma" data-status="Online">
+          <div class="avatar">AS</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Aarav Sharma</span>
+              <span class="chat-time">09:30 PM</span>
+            </div>
+            <p class="chat-preview">Did you push the latest commit?</p>
+          </div>
+        </li>
+
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+
+        <li class="chat-item" data-name="Priya Nair" data-status="Last seen today at 7:45 PM">
+          <div class="avatar">PN</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Priya Nair</span>
+              <span class="chat-time">Yesterday</span>
+            </div>
+            <p class="chat-preview">Let's review the API routes tomorrow.</p>
+          </div>
+        </li>
+
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+          <div class="avatar group">BD</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Backend Devs</span>
+              <span class="chat-time">08:15 PM</span>
+            </div>
+            <p class="chat-preview">Sequelize migrations are live.</p>
+          </div>
+        </li>
+        
+      </ul>
+    </aside>
+
+    <!-- Right Main Panel: Active Chat Window -->
+    <main class="chat-window">
+      <header class="chat-header">
+        <div class="active-contact">
+          <div class="avatar" id="active-avatar">AS</div>
+          <div>
+            <h3 id="active-name">Aarav Sharma</h3>
+            <span class="status-text" id="active-status">Online</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Message Feed -->
+      <section class="messages-container" id="messages-container">
+        <div class="date-divider"><span>Today</span></div>
+
+        <div class="message received">
+          <div class="bubble">
+            <p>Hey! How is the chat frontend coming along?</p>
+            <span class="timestamp">09:28 PM</span>
+          </div>
+        </div>
+
+        <div class="message sent">
+          <div class="bubble">
+            <p>Just finished the Sign Up and Login flow with JWT auth!</p>
+            <span class="timestamp">09:29 PM</span>
+          </div>
+        </div>
+
+        <div class="message received">
+          <div class="bubble">
+            <p>Did you push the latest commit?</p>
+            <span class="timestamp">09:30 PM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Input Box -->
+      <footer class="chat-footer">
+        <form id="message-form" class="message-form">
+          <input
+            type="text"
+            id="message-input"
+            placeholder="Write a message..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn-send">Send</button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/js/chat.js"></script>
+</body>
+</html>
