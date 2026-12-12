@@ -4,6 +4,7 @@ const chatController = require('../controllers/chatController');
 const authMiddleware = require('../middleware/auth');
 const path = require('path');
 
+router.get('/messages', authMiddleware.authenticate, chatController.getMessages);
 router.post('/send-message', authMiddleware.authenticate, chatController.sendMessage);
 router.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'view', 'chat.html'));

@@ -1,3 +1,38 @@
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    getAllmessages();
+});
+
+
+async function getAllmessages() {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        window.location.href = '/login'; 
+        return;
+    }
+
+    try {
+        const response = await axios.get('http://localhost:3000/chat/messages', {
+            headers: { Authorization: token },
+        });
+
+        const { data: messages, currentUserId } = response.data;
+
+        chatContainer.innerHTML = ''; 
+        messages.forEach((msg) => {
+            const isMine = msg.userId === currentUserId;
+            appendMessageToUI(msg, isMine);
+        });
+    } catch (error) {
+        console.error('Error loading chat history:', error);
+        if (error.response?.status === 401) {
+            window.location.href = '/login';
+        }
+    }
+}
+
+
 const chatForm = document.getElementById('message-form');
 const messageInput = document.getElementById('message-input');
 const chatContainer = document.getElementById('messages-container');
@@ -28,9 +63,9 @@ chatForm.addEventListener('submit', async (e) => {
     }
 });
 
-function appendMessageToUI(msgObj) {
+function appendMessageToUI(msgObj, isMine = true) {
     const msgDiv = document.createElement('div');
-    msgDiv.classList.add('message', 'sent');
+    msgDiv.classList.add('message', isMine ? 'sent' : 'received');
     const bubbleDiv = document.createElement('div');
     bubbleDiv.className = 'bubble';
     const timeString = new Date(msgObj.createdAt || Date.now()).toLocaleTimeString([], {

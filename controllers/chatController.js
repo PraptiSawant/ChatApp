@@ -22,3 +22,21 @@ exports.sendMessage = async (req, res) => {
     return res.status(500).json({ message: 'Failed to send message' });
   }
 };
+
+exports.getMessages = async (req, res) => {
+  try {
+    const messages = await Message.findAll({
+      attributes: ['id', 'message', 'userId', 'createdAt'],
+      order: [['createdAt', 'ASC']],
+    });
+
+    return res.status(200).json({
+      success: true,
+      currentUserId: req.user.id, 
+      data: messages,
+    });
+  } catch (error) {
+    console.error('Error fetching messages:', error);
+    return res.status(500).json({ message: 'Failed to load messages' });
+  }
+};
