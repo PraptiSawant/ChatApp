@@ -4,21 +4,17 @@ const path = require('path');
 const userRouter = require('./routes/user');
 const chatRouter = require('./routes/chatRoutes');
 const http = require('http');
-const { WebSocketServer } = require('ws');
+const { Server } = require('socket.io');
 
 require('./models');
 
 const app = express();
 const server = http.createServer(app);
+const io = new Server(server);
+app.set('io', io);
 
-const wss = new WebSocketServer({ server });
-app.set('wss', wss);
-wss.on('connection', (ws) => {
-  console.log('Client connected via WebSocket');
-
-  ws.on('close', () => {
-    console.log('Client disconnected');
-  });
+io.on('connection', (socket) => {
+  console.log('a user connected');
 });
 
 app.use(express.json());

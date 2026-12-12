@@ -82,18 +82,15 @@ function appendMessageToUI(msgObj, isMine = true) {
 }
 
 
-const socket = new WebSocket('ws://localhost:3000');
+// Connect to the Socket.IO server
+const socket = io('http://localhost:3000');
 
-socket.addEventListener('open', () => {
-    console.log('Connected to WebSocket server');
+socket.on('connect', () => {
+    console.log('Connected to Socket.IO server with ID:', socket.id);
 });
 
-socket.addEventListener('message', (event) => {
-    const parsed = JSON.parse(event.data);
-
-    if (parsed.type === 'NEW_MESSAGE') {
-        const msg = parsed.data;
-        const isMine = msg.userId === currentUserId;
-        appendMessageToUI(msg, isMine);
-    }
+// Listen for incoming messages pushed by the server
+socket.on('receive-message', (msg) => {
+    const isMine = msg.userId === currentUserId;
+    appendMessageToUI(msg, isMine);
 });
