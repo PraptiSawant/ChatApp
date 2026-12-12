@@ -109,6 +109,10 @@ searchInput.addEventListener('keydown', async (e) => {
 });
 
 
+socket.on('connect', () => console.log('✅ socket connected', socket.id));
+socket.on('connect_error', (err) => console.log('❌ socket error:', err.message));
+socket.onAny((event, ...args) => console.log('📩 received event:', event, args));
+
 socket.on('new-message', (msg) => {
     const isMine = msg.userId === currentUserId;
     appendMessageToUI(msg, isMine);

@@ -11,6 +11,7 @@ module.exports = (socket, io) => {
         io.to(roomName).emit('new-message', {
             userId: socket.user.id,
             message: message,
+            createdAt: new Date()
         });
     })
 }
