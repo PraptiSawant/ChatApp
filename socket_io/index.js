@@ -1,0 +1,20 @@
+const { Server } = require('socket.io');
+const socketAuth = require('./middleware');
+const registerChatHandlers = require('./handlers/chat');
+
+module.exports = (server) => {
+    const io = new Server(server, {
+        cors: {
+            origin:
+                process.env.NODE_ENV == 'production' ? false : ['http://localhost:3000', 'http://localhost:5500'],
+        },
+    });
+
+    socketAuth(io);
+
+    io.on('connection', (socket) => {
+        registerChatHandlers(socket,io);
+    });
+
+    return io;
+}

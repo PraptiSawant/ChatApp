@@ -88,16 +88,3 @@ const socket = io('http://localhost:3000', {
     },
 });
 
-
-socket.on('connect', () => {
-    console.log('Connected to Socket.IO server with ID:', socket.id);
-});
-
-socket.on('receive-message', (msg) => {
-    const isMine = msg.userId === currentUserId;
-    appendMessageToUI(msg, isMine);
-});
-
-socket.on('connect_error', (err) => {
-  console.log('Exact connection error:', err.message);
-});
