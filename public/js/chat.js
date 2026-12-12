@@ -55,7 +55,7 @@ chatForm.addEventListener('submit', async (e) => {
     const token = localStorage.getItem('token');
 
     try {
-        
+
         socket.emit('new-message', { message, roomName: window.roomName })
 
         const response = await axios.post(
@@ -97,14 +97,25 @@ const searchInput = document.getElementById('contact-search');
 searchInput.addEventListener('keydown', async (e) => {
     if (e.key === 'Enter') {
         e.preventDefault();
-
+        const currentUserEmail = localStorage.getItem('email');
         const email = e.target.value.trim();
 
-        window.roomName = email;
+        try {
+            const response = await axios.get('http://localhost:3000/chat/verify-email', {
+                params: { email },
+                headers: { Authorization: localStorage.getItem('token') },
+            });
 
-        socket.emit('join-room', email);
+            const roomName = [currentUserEmail, email].sort().join('-');
+            window.roomName = roomName;
+            socket.emit('join-room', roomName);
+            alert('room we join' + email);
 
-        alert('room we join' + email);
+        }
+        catch (error) {
+            window.roomName = null;
+            alert(error.response?.data?.message || 'Could not verify email.');
+        }
     }
 });
 

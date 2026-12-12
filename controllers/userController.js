@@ -61,7 +61,7 @@ const login = async (req, res) => {
 
     const token = generateToken(user.id, user.name);
 
-    res.status(200).json({ message: 'Login successful!', token: token });
+    res.status(200).json({ message: 'Login successful!', token: token , email: user.email });
 
   } catch (err) {
     console.error(err);

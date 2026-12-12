@@ -47,6 +47,7 @@ async function handleLogin(event) {
       messageEl.textContent = response.data.message;
 
       localStorage.setItem("token", response.data.token);
+      localStorage.setItem("email", response.data.email);
       
       localStorage.removeItem('currentPage');
       localStorage.removeItem('rowsPerPage');
