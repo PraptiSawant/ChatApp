@@ -4,11 +4,12 @@ document.addEventListener('DOMContentLoaded', () => {
     getAllmessages();
 });
 
+let currentUserId = null;
 
 async function getAllmessages() {
     const token = localStorage.getItem('token');
     if (!token) {
-        window.location.href = '/login'; 
+        window.location.href = '/login';
         return;
     }
 
@@ -17,9 +18,10 @@ async function getAllmessages() {
             headers: { Authorization: token },
         });
 
-        const { data: messages, currentUserId } = response.data;
+        const { data: messages, userId } = response.data;
+        currentUserId = userId;
 
-        chatContainer.innerHTML = ''; 
+        chatContainer.innerHTML = '';
         messages.forEach((msg) => {
             const isMine = msg.userId === currentUserId;
             appendMessageToUI(msg, isMine);
@@ -55,7 +57,6 @@ chatForm.addEventListener('submit', async (e) => {
         if (response.status === 201) {
             // Clear input and render the new message in your UI
             messageInput.value = '';
-            appendMessageToUI(response.data.data);
         }
     } catch (error) {
         console.error('Error sending message:', error);
@@ -79,3 +80,20 @@ function appendMessageToUI(msgObj, isMine = true) {
     chatContainer.appendChild(msgDiv);
     chatContainer.scrollTop = chatContainer.scrollHeight;
 }
+
+
+const socket = new WebSocket('ws://localhost:3000');
+
+socket.addEventListener('open', () => {
+    console.log('Connected to WebSocket server');
+});
+
+socket.addEventListener('message', (event) => {
+    const parsed = JSON.parse(event.data);
+
+    if (parsed.type === 'NEW_MESSAGE') {
+        const msg = parsed.data;
+        const isMine = msg.userId === currentUserId;
+        appendMessageToUI(msg, isMine);
+    }
+});

@@ -3,10 +3,23 @@ const db = require('./utils/db-connection');
 const path = require('path');
 const userRouter = require('./routes/user');
 const chatRouter = require('./routes/chatRoutes');
+const http = require('http');
+const { WebSocketServer } = require('ws');
 
 require('./models');
 
 const app = express();
+const server = http.createServer(app);
+
+const wss = new WebSocketServer({ server });
+app.set('wss', wss);
+wss.on('connection', (ws) => {
+  console.log('Client connected via WebSocket');
+
+  ws.on('close', () => {
+    console.log('Client disconnected');
+  });
+});
 
 app.use(express.json());
 app.use(express.static('public'));
@@ -24,7 +37,7 @@ app.get('/', (req,res) => {
 
 
 db.sync().then(() => {
-    app.listen(3000, () => {
+    server.listen(3000, () => {
         console.log('Server is running on http://localhost:3000');
     })
 }).catch((err) => {

@@ -13,6 +13,18 @@ exports.sendMessage = async (req, res) => {
       userId: req.user.id,
     });
 
+    const wss = req.app.get('wss');
+    const payload = JSON.stringify({
+      type: 'NEW_MESSAGE',
+      data: newMessage,
+    });
+
+    wss.clients.forEach((client) => {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(payload);
+      }
+    });
+
     return res.status(201).json({
       success: true,
       data: newMessage,
@@ -32,7 +44,7 @@ exports.getMessages = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      currentUserId: req.user.id, 
+      userId: req.user.id, 
       data: messages,
     });
   } catch (error) {
