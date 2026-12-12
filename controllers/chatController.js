@@ -13,6 +13,7 @@ exports.sendMessage = async (req, res) => {
             userId: req.user.id,
         });
 
+        console.log("reached controller");
 
         const io = req.app.get('io');
         io.emit('receive-message', newMessage);

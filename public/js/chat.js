@@ -82,15 +82,22 @@ function appendMessageToUI(msgObj, isMine = true) {
 }
 
 
-// Connect to the Socket.IO server
-const socket = io('http://localhost:3000');
+const socket = io('http://localhost:3000', {
+    auth: {
+        token: localStorage.getItem('token'),
+    },
+});
+
 
 socket.on('connect', () => {
     console.log('Connected to Socket.IO server with ID:', socket.id);
 });
 
-// Listen for incoming messages pushed by the server
 socket.on('receive-message', (msg) => {
     const isMine = msg.userId === currentUserId;
     appendMessageToUI(msg, isMine);
+});
+
+socket.on('connect_error', (err) => {
+  console.log('Exact connection error:', err.message);
 });
