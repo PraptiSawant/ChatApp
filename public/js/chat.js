@@ -1,10 +1,17 @@
 
 
+let currentUserId = null;
+
+const socket = io('http://localhost:3000', {
+    auth: {
+        token: localStorage.getItem('token'),
+    },
+});
+
+
 document.addEventListener('DOMContentLoaded', () => {
     getAllmessages();
 });
-
-let currentUserId = null;
 
 async function getAllmessages() {
     const token = localStorage.getItem('token');
@@ -42,15 +49,18 @@ const chatContainer = document.getElementById('messages-container');
 chatForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const messageText = messageInput.value.trim();
-    if (!messageText) return;
+    const message = messageInput.value.trim();
+    if (!message) return;
 
     const token = localStorage.getItem('token');
 
     try {
+        
+        socket.emit('new-message', { message, roomName: window.roomName })
+
         const response = await axios.post(
             'http://localhost:3000/chat/send-message',
-            { message: messageText },
+            { message: message },
             { headers: { Authorization: token } }
         );
 
@@ -82,9 +92,24 @@ function appendMessageToUI(msgObj, isMine = true) {
 }
 
 
-const socket = io('http://localhost:3000', {
-    auth: {
-        token: localStorage.getItem('token'),
-    },
+const searchInput = document.getElementById('contact-search');
+
+searchInput.addEventListener('keydown', async (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+
+        const email = e.target.value.trim();
+
+        window.roomName = email;
+
+        socket.emit('join-room', email);
+
+        alert('room we join' + email);
+    }
 });
 
+
+socket.on('new-message', (msg) => {
+    const isMine = msg.userId === currentUserId;
+    appendMessageToUI(msg, isMine);
+});

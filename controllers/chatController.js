@@ -15,9 +15,6 @@ exports.sendMessage = async (req, res) => {
 
         console.log("reached controller");
 
-        const io = req.app.get('io');
-        io.emit('receive-message', newMessage);
-
         return res.status(201).json({
             success: true,
             data: newMessage,
