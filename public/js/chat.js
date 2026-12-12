@@ -1,0 +1,46 @@
+const chatForm = document.getElementById('message-form');
+const messageInput = document.getElementById('message-input');
+const chatContainer = document.getElementById('messages-container');
+
+chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const messageText = messageInput.value.trim();
+    if (!messageText) return;
+
+    const token = localStorage.getItem('token');
+
+    try {
+        const response = await axios.post(
+            'http://localhost:3000/chat/send-message',
+            { message: messageText },
+            { headers: { Authorization: token } }
+        );
+
+        if (response.status === 201) {
+            // Clear input and render the new message in your UI
+            messageInput.value = '';
+            appendMessageToUI(response.data.data);
+        }
+    } catch (error) {
+        console.error('Error sending message:', error);
+        alert(error.response?.data?.message || 'Could not send message.');
+    }
+});
+
+function appendMessageToUI(msgObj) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('message', 'sent');
+    const bubbleDiv = document.createElement('div');
+    bubbleDiv.className = 'bubble';
+    const timeString = new Date(msgObj.createdAt || Date.now()).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+    });
+
+    bubbleDiv.innerHTML = `<p>${msgObj.message}</p>
+    <span class="timestamp">${timeString}</span>`;
+    msgDiv.append(bubbleDiv);
+    chatContainer.appendChild(msgDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+}

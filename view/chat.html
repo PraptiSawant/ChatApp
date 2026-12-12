@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RelayChat - Messages</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
   <link rel="stylesheet" href="/css/chat.css" />
 </head>
+
 <body>
   <div class="app-shell">
     <!-- Left Sidebar: Conversations -->
@@ -56,7 +60,7 @@
           </div>
         </li>
 
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -66,7 +70,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -76,7 +80,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -86,7 +90,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -96,7 +100,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -106,7 +110,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -116,7 +120,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -126,7 +130,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -136,7 +140,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -146,7 +150,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -156,7 +160,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -166,7 +170,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-          <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
+        <li class="chat-item" data-name="Backend Devs" data-status="4 members online">
           <div class="avatar group">BD</div>
           <div class="chat-meta">
             <div class="chat-top">
@@ -176,7 +180,7 @@
             <p class="chat-preview">Sequelize migrations are live.</p>
           </div>
         </li>
-        
+
       </ul>
     </aside>
 
@@ -221,13 +225,7 @@
       <!-- Bottom Input Box -->
       <footer class="chat-footer">
         <form id="message-form" class="message-form">
-          <input
-            type="text"
-            id="message-input"
-            placeholder="Write a message..."
-            autocomplete="off"
-            required
-          />
+          <input type="text" id="message-input" placeholder="Write a message..." autocomplete="off" required />
           <button type="submit" class="btn-send">Send</button>
         </form>
       </footer>
@@ -236,4 +234,5 @@
 
   <script src="/js/chat.js"></script>
 </body>
+
 </html>
