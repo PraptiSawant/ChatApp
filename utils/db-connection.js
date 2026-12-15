@@ -2,7 +2,10 @@ const sequelize = require('sequelize');
 
 const connection = new sequelize.Sequelize('chatDB', 'root', 'Mysql25', {
     host: 'localhost',
-    dialect: 'mysql'
+    dialect: 'mysql',
+    dialectOptions: {
+        allowPublicKeyRetrieval: true,
+    },
 });
 
 

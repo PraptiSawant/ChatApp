@@ -1,6 +1,6 @@
 const Message = require('../models/message');
 const User = require('../models/user');
-
+const { uploadToS3 } = require('../services/s3Service');
 
 exports.sendMessage = async (req, res) => {
     try {
@@ -30,7 +30,7 @@ exports.sendMessage = async (req, res) => {
 exports.getMessages = async (req, res) => {
     try {
         const messages = await Message.findAll({
-            attributes: ['id', 'message', 'userId', 'createdAt'],
+            attributes: ['id', 'message', 'userId', 'createdAt', 'mediaUrl', 'mediaType'],
             order: [['createdAt', 'ASC']],
         });
 
@@ -67,4 +67,53 @@ exports.verifyEmail = async (req, res) => {
         console.error('verifyEmail error:', error);
         return res.status(500).json({ message: 'Could not verify email.' });
     }
+};
+
+exports.sendMedia = async (req, res) => {
+  try {
+    const file = req.file;
+    const { roomName, groupId, caption } = req.body;
+
+    if (!file) {
+      return res.status(400).json({ message: 'No media file uploaded' });
+    }
+
+    // 1. Upload buffer to S3 and get public URL
+    const mediaUrl = await uploadToS3(file.buffer, file.originalname, file.mimetype);
+
+    // 2. Save message record in MySQL
+    const newMessage = await Message.create({
+      message: caption?.trim() || null,
+      mediaUrl,
+      mediaType: file.mimetype,
+      userId: req.user.id,
+      groupId: groupId || null,
+    });
+
+    const payload = {
+      id: newMessage.id,
+      userId: req.user.id,
+      senderName: req.user.name,
+      message: newMessage.message,
+      mediaUrl: newMessage.mediaUrl,
+      mediaType: newMessage.mediaType,
+      groupId: newMessage.groupId,
+      createdAt: newMessage.createdAt,
+    };
+
+    // 3. Broadcast to the active room or group via Socket.IO
+    const io = req.app.get('io');
+    if (groupId) {
+      io.to(`group_${groupId}`).emit('group-message', payload);
+    } else if (roomName) {
+      io.to(roomName).emit('new-message', payload);
+    } else {
+      io.emit('new-message', payload);
+    }
+
+    return res.status(201).json({ success: true, data: payload });
+  } catch (error) {
+    console.error('Error uploading media:', error);
+    return res.status(500).json({ message: 'Failed to upload media' });
+  }
 };

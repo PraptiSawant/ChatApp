@@ -10,8 +10,16 @@ const Message = sequelize.define('Message', {
   },
   message: {
     type: DataTypes.TEXT,
-    allowNull: false,
+    allowNull: true, // Nullable when sending a file without caption
   },
+  mediaUrl: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+  mediaType: {
+    type: DataTypes.STRING, // e.g., 'image/png', 'video/mp4', 'application/pdf'
+    allowNull: true,
+  }
 });
 
 module.exports = Message;
