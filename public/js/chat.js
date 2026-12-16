@@ -169,12 +169,105 @@ mediaInput.addEventListener('change', async (e) => {
 });
 
 
+const smartRepliesBar = document.getElementById('ai-smart-replies');
+const predictiveBar = document.getElementById('ai-predictive-bar');
+
+let typingTimer = null;
+
+// 1. Debounced Predictive Typing while user types
+messageInput.addEventListener('input', () => {
+  clearTimeout(typingTimer);
+  const text = messageInput.value;
+
+  if (text.trim().length < 3) {
+    predictiveBar.innerHTML = '';
+    return;
+  }
+
+  typingTimer = setTimeout(async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const res = await axios.post(
+        'http://localhost:3000/ai/predict',
+        { text },
+        { headers: { Authorization: token } }
+      );
+
+      renderPredictiveChips(res.data.suggestions || []);
+    } catch (err) {
+      console.error('Predictive typing error:', err);
+    }
+  }, 400); // Wait 400ms after user pauses typing
+});
+
+function renderPredictiveChips(suggestions) {
+  predictiveBar.innerHTML = '';
+  suggestions.forEach((phrase) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ai-chip predictive-chip';
+    btn.textContent = phrase;
+
+    btn.addEventListener('click', () => {
+      const needsSpace = messageInput.value.length > 0 && !messageInput.value.endsWith(' ');
+      messageInput.value += (needsSpace ? ' ' : '') + phrase + ' ';
+      predictiveBar.innerHTML = '';
+      messageInput.focus();
+    });
+
+    predictiveBar.appendChild(btn);
+  });
+}
+
+// 2. Smart Replies when receiving a message from another user
+async function fetchSmartReplies(incomingText) {
+  if (!incomingText) return;
+  try {
+    const token = localStorage.getItem('token');
+    const res = await axios.post(
+      'http://localhost:3000/ai/smart-replies',
+      { incomingMessage: incomingText },
+      { headers: { Authorization: token } }
+    );
+
+    renderSmartReplyChips(res.data.replies || []);
+  } catch (err) {
+    console.error('Smart replies error:', err);
+  }
+}
+
+function renderSmartReplyChips(replies) {
+  smartRepliesBar.innerHTML = '';
+  replies.forEach((replyText) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ai-chip reply-chip';
+    btn.textContent = replyText;
+
+    btn.addEventListener('click', () => {
+      messageInput.value = replyText;
+      smartRepliesBar.innerHTML = '';
+      // Auto-submit the quick reply immediately
+      chatForm.dispatchEvent(new Event('submit'));
+    });
+
+    smartRepliesBar.appendChild(btn);
+  });
+}
+
+
 
 socket.on('connect', () => console.log('✅ socket connected', socket.id));
 socket.on('connect_error', (err) => console.log('❌ socket error:', err.message));
 socket.onAny((event, ...args) => console.log('📩 received event:', event, args));
 
 socket.on('new-message', (msg) => {
-    const isMine = msg.userId === currentUserId;
-    appendMessageToUI(msg, isMine);
+  const isMine = msg.userId === currentUserId;
+  appendMessageToUI(msg, isMine);
+
+  if (!isMine && msg.message) {
+    fetchSmartReplies(msg.message);
+  } else {
+    smartRepliesBar.innerHTML = ''; 
+  }
 });

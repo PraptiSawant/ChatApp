@@ -3,6 +3,7 @@ const db = require('./utils/db-connection');
 const path = require('path');
 const userRouter = require('./routes/user');
 const chatRouter = require('./routes/chatRoutes');
+const aiRouter = require('./routes/aiRoutes');
 const http = require('http');
 const SocketIO = require('./socket_io');
 const { startArchiveCron } = require('./jobs/archiveMessagesJob');
@@ -21,6 +22,8 @@ app.use(express.static('public'));
 
 app.use('/user', userRouter);
 app.use('/chat', chatRouter);
+app.use('/ai', aiRouter);
+
 
 app.get('/login', (req, res) => {
     res.sendFile(path.join(__dirname, "view", 'login.html'));
