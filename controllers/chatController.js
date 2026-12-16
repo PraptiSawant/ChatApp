@@ -1,48 +1,62 @@
 const Message = require('../models/message');
 const User = require('../models/user');
 const { uploadToS3 } = require('../services/s3Service');
+const { Op } = require('sequelize');
+
 
 exports.sendMessage = async (req, res) => {
-    try {
-        const { message } = req.body;
+  try {
+    const { message, receiverId } = req.body;
 
-        if (!message || !message.trim()) {
-            return res.status(400).json({ message: 'Message cannot be empty' });
-        }
-
-        const newMessage = await Message.create({
-            message: message.trim(),
-            userId: req.user.id,
-        });
-
-        console.log("reached controller");
-
-        return res.status(201).json({
-            success: true,
-            data: newMessage,
-        });
-    } catch (error) {
-        console.error('Error saving message:', error);
-        return res.status(500).json({ message: 'Failed to send message' });
+    if (!message || !message.trim()) {
+      return res.status(400).json({ message: 'Message cannot be empty' });
     }
+
+    const newMessage = await Message.create({
+      message: message.trim(),
+      userId: req.user.id,
+      receiverId: receiverId || null,
+    });
+
+    return res.status(201).json({
+      success: true,
+      data: newMessage,
+    });
+  } catch (error) {
+    console.error('Error saving message:', error);
+    return res.status(500).json({ message: 'Failed to send message' });
+  }
 };
 
 exports.getMessages = async (req, res) => {
-    try {
-        const messages = await Message.findAll({
-            attributes: ['id', 'message', 'userId', 'createdAt', 'mediaUrl', 'mediaType'],
-            order: [['createdAt', 'ASC']],
-        });
-
-        return res.status(200).json({
-            success: true,
-            userId: req.user.id,
-            data: messages,
-        });
-    } catch (error) {
-        console.error('Error fetching messages:', error);
-        return res.status(500).json({ message: 'Failed to load messages' });
+  try {
+    const { receiverId } = req.query;
+    if (!receiverId) {
+      return res.status(200).json({ success: true, userId: req.user.id, data: [] });
     }
+
+    const senderId = req.user.id;
+
+    const messages = await Message.findAll({
+      where: {
+        [Op.or]: [
+          { userId: senderId, receiverId: receiverId },
+          { userId: receiverId, receiverId: senderId },
+        ],
+      },
+      attributes: ['id', 'message', 'mediaUrl', 'mediaType', 'userId', 'receiverId', 'createdAt'],
+      order: [['createdAt', 'ASC']],
+    });
+
+    return res.status(200).json({
+      success: true,
+      userId: senderId,
+      data: messages,
+    });
+  } catch (error) {
+    console.error('Error fetching messages:', error);
+    return res.status(500).json({ message: 'Failed to load messages' });
+  }
 };
 
 exports.verifyEmail = async (req, res) => {

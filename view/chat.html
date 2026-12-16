@@ -27,16 +27,6 @@
       </div>
 
       <ul class="chat-list" id="chat-list">
-        <li class="chat-item active" data-name="Aarav Sharma" data-status="Online">
-          <div class="avatar">AS</div>
-          <div class="chat-meta">
-            <div class="chat-top">
-              <span class="chat-name">Aarav Sharma</span>
-              <span class="chat-time">09:30 PM</span>
-            </div>
-            <p class="chat-preview">Did you push the latest commit?</p>
-          </div>
-        </li>
       </ul>
     </aside>
 
@@ -44,17 +34,22 @@
     <main class="chat-window">
       <header class="chat-header">
         <div class="active-contact">
-          <div class="avatar" id="active-avatar">AS</div>
+          <div class="avatar" id="active-avatar">?</div>
           <div>
-            <h3 id="active-name">Aarav Sharma</h3>
-            <span class="status-text" id="active-status">Online</span>
+            <h3 id="active-name">Select a conversation</h3>
+            <span class="status-text" id="active-status">Click a user from the sidebar to start chatting</span>
           </div>
         </div>
       </header>
 
+
       <!-- Scrollable Message Feed -->
       <section class="messages-container" id="messages-container">
-        <div class="date-divider"><span>Today</span></div>
+        <div id="empty-chat-state" style="margin: auto; text-align: center; color: #64748b; padding: 32px;">
+          <div style="font-size: 56px; margin-bottom: 12px;">💬</div>
+          <h3 style="color: #1e293b; margin-bottom: 6px;">Welcome to RelayChat</h3>
+          <p style="font-size: 14px;">Select a conversation from the sidebar to start messaging.</p>
+        </div>
       </section>
 
       <!-- Bottom Input Box -->

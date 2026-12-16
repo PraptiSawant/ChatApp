@@ -2,6 +2,7 @@ require('dotenv').config();
 const User = require('../models/user');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const { Op } = require('sequelize');
 
 const signup = async (req, res) => {
   try {
@@ -70,8 +71,30 @@ const login = async (req, res) => {
 };
 
 
+const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.findAll({
+      where: {
+        id: { [Op.ne]: req.user.id }, // Exclude current user
+      },
+      attributes: ['id', 'name', 'email'],
+    });
+
+    return res.status(200).json({
+      success: true,
+      currentUser: { id: req.user.id, name: req.user.name, email: req.user.email },
+      data: users,
+    });
+  } catch (error) {
+    console.error('Error fetching users:', error);
+    return res.status(500).json({ message: 'Failed to load users' });
+  }
+};
+
+
 
 module.exports = {
   signup,
-  login
+  login,
+  getAllUsers
 }
