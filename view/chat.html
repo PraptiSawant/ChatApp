@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RelayChat - Messages</title>
+  <title>Socket.IO-Chat</title>
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
   <link rel="stylesheet" href="/css/chat.css" />
@@ -17,7 +17,7 @@
       <div class="sidebar-header">
         <div class="user-profile">
           <div class="avatar current-user">Y</div>
-          <span class="brand-title">RelayChat</span>
+          <span class="brand-title">Socket.IO-Chat</span>
         </div>
         <button id="logout-btn" class="btn-icon" title="Log Out">Logout</button>
       </div>
@@ -72,7 +72,8 @@
         <div id="ai-predictive-bar" class="ai-chip-bar"></div>
         <form id="message-form" class="message-form">
           <input type="file" id="media-input" accept="image/*,video/*,.pdf,.doc,.docx" hidden />
-          <button type="button" id="attach-btn">📎</button>
+          <button type="button" id="attach-btn"
+            style="background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">📎</button>
           <input type="text" id="message-input" placeholder="Write a message..." autocomplete="off" required />
           <button type="submit" class="btn-send">Send</button>
         </form>

@@ -362,3 +362,51 @@ body {
         justify-content: center;
     }
 }
+
+/* Container for AI Smart Replies & Predictive Typing chips */
+.ai-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 12px 2px;
+}
+
+/* Collapse completely when there are no active suggestions */
+.ai-chip-bar:empty {
+  display: none;
+}
+
+/* Base pill button style */
+.ai-chip {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 16px;
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.ai-chip:hover {
+  background-color: #334155;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+.ai-chip:active {
+  transform: scale(0.97);
+}
+
+/* Distinct subtle accent for Smart Replies vs. Predictive Typing */
+.reply-chip {
+  border-color: rgba(99, 102, 241, 0.5);
+  background-color: rgba(79, 70, 229, 0.15);
+}
+
+.predictive-chip {
+  border-style: dashed;
+  border-color: #475569;
+  color: #cbd5e1;
+}
