@@ -26,6 +26,20 @@
         <input type="text" id="contact-search" name="search" placeholder="Search conversations..." />
       </div>
 
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; color: #94a3b8; font-size: 13px;">
+        <span>GROUPS</span>
+        <button type="button" id="open-group-modal-btn"
+          style="background: #4f46e5; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; cursor: pointer;">
+          + New Group
+        </button>
+      </div>
+      <ul class="chat-list" id="group-list"></ul>
+
+      <div style="padding: 10px 16px 4px; color: #94a3b8; font-size: 13px;">
+        <span>DIRECT MESSAGES</span>
+      </div>
+
       <ul class="chat-list" id="chat-list">
       </ul>
     </aside>
@@ -65,6 +79,31 @@
       </footer>
     </main>
   </div>
+
+  <div id="group-modal"
+    style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); align-items: center; justify-content: center; z-index: 1000;">
+    <div style="background: #1e293b; color: #f8fafc; padding: 24px; border-radius: 12px; width: 360px; max-width: 90%;">
+      <h3 style="margin-bottom: 12px;">Create New Group</h3>
+      <form id="create-group-form">
+        <input type="text" id="group-name-input" placeholder="Group name (e.g., Project Team)" required
+          style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; margin-bottom: 12px;" />
+
+        <p style="font-size: 13px; color: #94a3b8; margin-bottom: 8px;">Select Members:</p>
+        <div id="group-members-list"
+          style="max-height: 180px; overflow-y: auto; border: 1px solid #334155; border-radius: 8px; padding: 8px; margin-bottom: 16px;">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" id="close-group-modal-btn"
+            style="padding: 8px 14px; border-radius: 8px; border: none; background: #334155; color: #fff; cursor: pointer;">Cancel</button>
+          <button type="submit"
+            style="padding: 8px 14px; border-radius: 8px; border: none; background: #4f46e5; color: #fff; cursor: pointer;">Create
+            Group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/chat.js"></script>

@@ -2,6 +2,16 @@
 
 let currentUserId = null;
 
+let activeGroupId = null;
+
+const groupList = document.getElementById('group-list');
+const groupModal = document.getElementById('group-modal');
+const openGroupModalBtn = document.getElementById('open-group-modal-btn');
+const closeGroupModalBtn = document.getElementById('close-group-modal-btn');
+const createGroupForm = document.getElementById('create-group-form');
+const groupNameInput = document.getElementById('group-name-input');
+const groupMembersList = document.getElementById('group-members-list');
+
 const socket = io('http://localhost:3000', {
     auth: {
         token: localStorage.getItem('token'),
@@ -10,6 +20,7 @@ const socket = io('http://localhost:3000', {
 
 document.addEventListener('DOMContentLoaded', () => {
     loadSidebarUsers();
+    loadUserGroups();
 });
 
 async function getAllmessages() {
@@ -51,12 +62,23 @@ chatForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const message = messageInput.value.trim();
-    if (!message || !selectedReceiverId) return;
+    if (!message) return;
 
-    const token = localStorage.getItem('token');
+    // 1. Group Chat Flow
+    if (activeGroupId) {
+        socket.emit('group-message', { groupId: activeGroupId, message });
+        messageInput.value = '';
+        predictiveBar.innerHTML = '';
+        smartRepliesBar.innerHTML = '';
+        return;
+    }
+
+    if (!selectedReceiverId) return;
 
     try {
         socket.emit('new-message', { message, roomName: window.roomName });
+        
+        const token = localStorage.getItem('token');
 
         const response = await axios.post(
             'http://localhost:3000/chat/send-message',
@@ -84,6 +106,13 @@ function appendMessageToUI(msgObj, isMine = true) {
         minute: '2-digit',
     });
 
+    const senderName = msgObj.Sender?.name || msgObj.senderName;
+    const senderHTML =
+        !isMine && senderName
+            ? `<span class="sender-name" style="display: block; font-size: 11px; font-weight: 600; color: #818cf8; margin-bottom: 3px;">${senderName}</span>`
+            : '';
+
+
     let mediaHTML = '';
     if (msgObj.mediaUrl) {
         if (msgObj.mediaType?.startsWith('image/')) {
@@ -98,6 +127,7 @@ function appendMessageToUI(msgObj, isMine = true) {
     const textHTML = msgObj.message ? `<p>${msgObj.message}</p>` : '';
 
     bubbleDiv.innerHTML = `
+    ${senderHTML}
     ${mediaHTML}
     ${textHTML}
     <span class="timestamp">${timeString}</span>
@@ -307,6 +337,7 @@ function renderSidebarList(users) {
 }
 
 async function handleSelectUser(user, clickedLi) {
+    activeGroupId = null;
     document.querySelectorAll('.chat-item').forEach((item) => item.classList.remove('active'));
     if (clickedLi) clickedLi.classList.add('active');
 
@@ -378,4 +409,134 @@ socket.on('new-message', (msg) => {
     } else {
         smartRepliesBar.innerHTML = '';
     }
+});
+
+
+
+// 1. Load user's groups on startup (call inside DOMContentLoaded alongside loadSidebarUsers())
+async function loadUserGroups() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    try {
+        const res = await axios.get('http://localhost:3000/group/my-groups', {
+            headers: { Authorization: token },
+        });
+
+        const groups = res.data.data || [];
+        groupList.innerHTML = '';
+
+        groups.forEach((group) => {
+            const li = document.createElement('li');
+            li.className = 'chat-item';
+            li.innerHTML = `
+        <div class="avatar" style="background: #4f46e5;">${getInitials(group.name)}</div>
+        <div class="chat-meta">
+          <div class="chat-top">
+            <span class="chat-name">${group.name}</span>
+          </div>
+          <p class="chat-preview">Group Chat</p>
+        </div>
+      `;
+
+            li.addEventListener('click', () => handleSelectGroup(group, li));
+            groupList.appendChild(li);
+        });
+    } catch (error) {
+        console.error('Error loading groups:', error);
+    }
+}
+
+// 2. Open modal & populate checkboxes from allUsers
+openGroupModalBtn.addEventListener('click', () => {
+    groupMembersList.innerHTML = '';
+
+    if (allUsers.length === 0) {
+        groupMembersList.innerHTML = '<p style="color: #94a3b8; font-size: 13px;">No other users available</p>';
+    } else {
+        allUsers.forEach((user) => {
+            const label = document.createElement('label');
+            label.style.cssText = 'display: flex; align-items: center; gap: 8px; padding: 6px 4px; cursor: pointer;';
+            label.innerHTML = `
+        <input type="checkbox" value="${user.id}" />
+        <span>${user.name} <small style="color: #94a3b8;">(${user.email})</small></span>
+      `;
+            groupMembersList.appendChild(label);
+        });
+    }
+
+    groupModal.style.display = 'flex';
+});
+
+closeGroupModalBtn.addEventListener('click', () => {
+    groupModal.style.display = 'none';
+});
+
+// 3. Create group on form submit
+createGroupForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = groupNameInput.value.trim();
+    if (!name) return;
+
+    const memberIds = Array.from(groupMembersList.querySelectorAll('input:checked')).map((cb) =>
+        Number(cb.value)
+    );
+
+    try {
+        const token = localStorage.getItem('token');
+        await axios.post(
+            'http://localhost:3000/group/create',
+            { name, memberIds },
+            { headers: { Authorization: token } }
+        );
+
+        groupNameInput.value = '';
+        groupModal.style.display = 'none';
+        await loadUserGroups(); // Refresh sidebar group list immediately
+    } catch (error) {
+        console.error('Error creating group:', error);
+        alert(error.response?.data?.message || 'Failed to create group');
+    }
+});
+
+// 4. Clicking a group in the sidebar loads its messages & joins its Socket.IO room
+async function handleSelectGroup(group, clickedLi) {
+    document.querySelectorAll('.chat-item').forEach((item) => item.classList.remove('active'));
+    if (clickedLi) clickedLi.classList.add('active');
+
+    // Switch state from 1-on-1 chat to group chat
+    selectedReceiverId = null;
+    window.roomName = null;
+    activeGroupId = group.id;
+
+    activeAvatar.textContent = getInitials(group.name);
+    activeName.textContent = group.name;
+    activeStatus.textContent = 'Group Conversation';
+
+    socket.emit('join-group', group.id);
+
+    try {
+        const token = localStorage.getItem('token');
+        const res = await axios.get(`http://localhost:3000/group/${group.id}/messages`, {
+            headers: { Authorization: token },
+        });
+
+        const { data: messages, userId } = res.data;
+        currentUserId = userId;
+
+        chatContainer.innerHTML = '';
+        messages.forEach((msg) => {
+            const isMine = msg.userId === currentUserId;
+            appendMessageToUI(msg, isMine);
+        });
+    } catch (error) {
+        console.error('Error loading group messages:', error);
+    }
+}
+
+// 5. Listen for live incoming group messages
+socket.on('group-message', (msg) => {
+    if (Number(msg.groupId) !== Number(activeGroupId)) return;
+    const isMine = msg.userId === currentUserId;
+    appendMessageToUI(msg, isMine);
 });

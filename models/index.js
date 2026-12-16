@@ -19,8 +19,8 @@ ArchivedChat.belongsTo(User, { foreignKey: 'receiverId', as: 'Receiver' });
 User.belongsToMany(Group, { through: GroupMember, foreignKey: 'userId' });
 Group.belongsToMany(User, { through: GroupMember, foreignKey: 'groupId' });
 
-Group.hasMany(Message);
-Message.belongsTo(Group);
+Group.hasMany(Message , {foreignKey:'groupId'});
+Message.belongsTo(Group, {foreignKey:'groupId'});
 
-Group.hasMany(ArchivedChat);
-ArchivedChat.belongsTo(Group);
+Group.hasMany(ArchivedChat, {foreignKey:'groupId'});
+ArchivedChat.belongsTo(Group, {foreignKey:'groupId'});
