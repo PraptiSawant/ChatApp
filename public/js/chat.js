@@ -31,7 +31,7 @@ async function getAllmessages() {
     }
 
     try {
-        const response = await axios.get('http://localhost:3000/chat/messages', {
+        const response = await axios.get('/chat/messages', {
             headers: { Authorization: token },
         });
 
@@ -64,7 +64,7 @@ chatForm.addEventListener('submit', async (e) => {
     const message = messageInput.value.trim();
     if (!message) return;
 
-    // 1. Group Chat Flow
+   // 1. Group Chat Flow
     if (activeGroupId) {
         socket.emit('group-message', { groupId: activeGroupId, message });
         messageInput.value = '';
@@ -81,7 +81,7 @@ chatForm.addEventListener('submit', async (e) => {
         const token = localStorage.getItem('token');
 
         const response = await axios.post(
-            'http://localhost:3000/chat/send-message',
+            '/chat/send-message',
             { message, receiverId: selectedReceiverId },
             { headers: { Authorization: token } }
         );
@@ -116,7 +116,7 @@ function appendMessageToUI(msgObj, isMine = true) {
     let mediaHTML = '';
     if (msgObj.mediaUrl) {
         if (msgObj.mediaType?.startsWith('image/')) {
-            mediaHTML = `<img src="${msgObj.mediaUrl}" alt="shared image" style="max-width: 220px; border-radius: 8px; display: block; margin-bottom: 4px;" />`;
+            mediaHTML = `<img src="${msgObj.mediaUrl}" alt="shared image" style="max-width: 220px; border-radius: 8px; display: block; margin-bottom: 4px;"/>`;
         } else if (msgObj.mediaType?.startsWith('video/')) {
             mediaHTML = `<video src="${msgObj.mediaUrl}" controls style="max-width: 240px; border-radius: 8px; display: block; margin-bottom: 4px;"></video>`;
         } else {
@@ -159,13 +159,13 @@ mediaInput.addEventListener('change', async (e) => {
 
     try {
         const token = localStorage.getItem('token');
-        await axios.post('http://localhost:3000/chat/send-media', formData, {
+        await axios.post('/chat/send-media', formData, {
             headers: {
                 Authorization: token,
                 'Content-Type': 'multipart/form-data',
             },
         });
-        mediaInput.value = ''; // Reset file picker
+        mediaInput.value = '';// Reset file picker
     } catch (error) {
         console.error('Media upload failed:', error);
         alert(error.response?.data?.message || 'Failed to upload file');
@@ -192,7 +192,7 @@ messageInput.addEventListener('input', () => {
         try {
             const token = localStorage.getItem('token');
             const res = await axios.post(
-                'http://localhost:3000/ai/predict',
+                '/ai/predict',
                 { text },
                 { headers: { Authorization: token } }
             );
@@ -201,7 +201,7 @@ messageInput.addEventListener('input', () => {
         } catch (err) {
             console.error('Predictive typing error:', err);
         }
-    }, 400); // Wait 400ms after user pauses typing
+    }, 400);// Wait 400ms after user pauses typing
 });
 
 function renderPredictiveChips(suggestions) {
@@ -229,7 +229,7 @@ async function fetchSmartReplies(incomingText) {
     try {
         const token = localStorage.getItem('token');
         const res = await axios.post(
-            'http://localhost:3000/ai/smart-replies',
+            '/ai/smart-replies',
             { incomingMessage: incomingText },
             { headers: { Authorization: token } }
         );
@@ -251,7 +251,7 @@ function renderSmartReplyChips(replies) {
         btn.addEventListener('click', () => {
             messageInput.value = replyText;
             smartRepliesBar.innerHTML = '';
-            // Auto-submit the quick reply immediately
+           // Auto-submit the quick reply immediately
             chatForm.dispatchEvent(new Event('submit'));
         });
 
@@ -283,13 +283,13 @@ async function loadSidebarUsers() {
     if (!token) return;
 
     try {
-        const res = await axios.get('http://localhost:3000/user/all', {
+        const res = await axios.get('/user/all', {
             headers: { Authorization: token },
         });
 
         allUsers = res.data.data || [];
 
-        // Update top-left current user avatar initial
+       // Update top-left current user avatar initial
         if (res.data.currentUser?.name) {
             const currentUserAvatar = document.querySelector('.avatar.current-user');
             if (currentUserAvatar) {
@@ -365,7 +365,7 @@ async function getMessagesForUser(receiverId) {
     }
 
     try {
-        const response = await axios.get('http://localhost:3000/chat/messages', {
+        const response = await axios.get('/chat/messages', {
             params: { receiverId },
             headers: { Authorization: token },
         });
@@ -373,7 +373,7 @@ async function getMessagesForUser(receiverId) {
         const { data: messages, userId } = response.data;
         currentUserId = userId;
 
-        chatContainer.innerHTML = ''; // Clears welcome screen
+        chatContainer.innerHTML = '';// Clears welcome screen
         messages.forEach((msg) => {
             const isMine = msg.userId === currentUserId;
             appendMessageToUI(msg, isMine);
@@ -419,7 +419,7 @@ async function loadUserGroups() {
     if (!token) return;
 
     try {
-        const res = await axios.get('http://localhost:3000/group/my-groups', {
+        const res = await axios.get('/group/my-groups', {
             headers: { Authorization: token },
         });
 
@@ -458,7 +458,7 @@ openGroupModalBtn.addEventListener('click', () => {
             const label = document.createElement('label');
             label.style.cssText = 'display: flex; align-items: center; gap: 8px; padding: 6px 4px; cursor: pointer;';
             label.innerHTML = `
-        <input type="checkbox" value="${user.id}" />
+        <input type="checkbox" value="${user.id}"/>
         <span>${user.name} <small style="color: #94a3b8;">(${user.email})</small></span>
       `;
             groupMembersList.appendChild(label);
@@ -485,14 +485,14 @@ createGroupForm.addEventListener('submit', async (e) => {
     try {
         const token = localStorage.getItem('token');
         await axios.post(
-            'http://localhost:3000/group/create',
+            '/group/create',
             { name, memberIds },
             { headers: { Authorization: token } }
         );
 
         groupNameInput.value = '';
         groupModal.style.display = 'none';
-        await loadUserGroups(); // Refresh sidebar group list immediately
+        await loadUserGroups();// Refresh sidebar group list immediately
     } catch (error) {
         console.error('Error creating group:', error);
         alert(error.response?.data?.message || 'Failed to create group');
@@ -504,7 +504,7 @@ async function handleSelectGroup(group, clickedLi) {
     document.querySelectorAll('.chat-item').forEach((item) => item.classList.remove('active'));
     if (clickedLi) clickedLi.classList.add('active');
 
-    // Switch state from 1-on-1 chat to group chat
+   // Switch state from 1-on-1 chat to group chat
     selectedReceiverId = null;
     window.roomName = null;
     activeGroupId = group.id;
@@ -517,7 +517,7 @@ async function handleSelectGroup(group, clickedLi) {
 
     try {
         const token = localStorage.getItem('token');
-        const res = await axios.get(`http://localhost:3000/group/${group.id}/messages`, {
+        const res = await axios.get(`/group/${group.id}/messages`, {
             headers: { Authorization: token },
         });
 
