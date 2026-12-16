@@ -4,7 +4,8 @@ const path = require('path');
 const userRouter = require('./routes/user');
 const chatRouter = require('./routes/chatRoutes');
 const http = require('http');
-const SocketIO = require('./socket_io')
+const SocketIO = require('./socket_io');
+const { startArchiveCron } = require('./jobs/archiveMessagesJob');
 
 require('./models');
 
@@ -31,6 +32,7 @@ app.get('/', (req, res) => {
 
 
 db.sync().then(() => {
+    startArchiveCron();
     server.listen(3000, () => {
         console.log('Server is running on http://localhost:3000');
     })

@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize');
-const sequelize = require('../utils/db-connection'); 
+const sequelize = require('../utils/db-connection');
 
 const Message = sequelize.define('Message', {
   id: {
@@ -20,6 +20,14 @@ const Message = sequelize.define('Message', {
     type: DataTypes.STRING, // e.g., 'image/png', 'video/mp4', 'application/pdf'
     allowNull: true,
   }
-});
+},
+  {
+    indexes: [
+      {
+        fields: ['createdAt'],
+      },
+    ],
+  }
+);
 
 module.exports = Message;
